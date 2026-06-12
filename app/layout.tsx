@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
+import Image from "next/image";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,12 +24,52 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  console.log("--- DEBUGGING CHILDREN ---", children);
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>
+        <div className="bg-gray-300 shadow-sm mt-4 px-8 rounded-2xl mx-5">
+          <nav className="max-w-5xl mx-auto flex justify-between items-center py-4 shadow-mid">
+            <Image
+              src="/social-services.png"
+              alt="the logo"
+              width={40}
+              height={40}
+            ></Image>
+            <div className="flex gap-10">
+              <Link
+                href={"/"}
+                className="px-4 py-2 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all duration-200"
+              >
+                <strong>Home</strong>
+              </Link>
+              <Link
+                href={"/symptoms"}
+                className="px-4 py-2 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all duration-200"
+              >
+                <strong>Symptoms</strong>
+              </Link>
+              <Link
+                href={"/wards"}
+                className="px-4 py-2 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all duration-200"
+              >
+                <strong>Wards</strong>
+              </Link>
+              <Link
+                href={"/about"}
+                className="px-4 py-2 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all duration-200"
+              >
+                <strong>About us</strong>
+              </Link>
+            </div>
+            <div></div>
+          </nav>
+        </div>
+        <div className="flex-1 w-full pt-12">{children}</div>``
+      </body>
     </html>
   );
 }
