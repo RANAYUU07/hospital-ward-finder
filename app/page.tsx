@@ -32,7 +32,7 @@ export default function Home() {
                 Find Your Ward
               </Link>
               <Link
-                href={"/wards"}
+                href={"/Wards"}
                 className="border border-slate-200 bg-white text-slate-600 px-6 py-3 rounded-xl font-medium hover:bg-slate-50 hover:text-slate-800 transition-all duration-200"
               >
                 View All Wards
