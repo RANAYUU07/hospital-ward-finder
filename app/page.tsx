@@ -7,6 +7,15 @@ export default function Home() {
       <main className="min-h-screen px-16 pb-12 pt-32 bg-slate-50">
         <section className="flex items-center gap-12 max-w-6xl mx-auto">
           <div className="flex-1">
+            <div className="flex items-center gap-2 mb-9 py-3">
+              <span className="text-8xl font-black text-slate-800 tracking-tight">
+                Medi<span className="text-blue-600">Ward</span>
+              </span>
+              <span className="bg-blue-50 text-blue-700 text-[15px] font-bold px-2 py-5 rounded-md uppercase tracking-wider">
+                v1.0
+              </span>
+            </div>
+
             <h1 className="text-5xl font-black text-slate-800 tracking-tight leading-tight">
               Find the right ward <br />
               <span className="text-blue-600">in seconds</span>
