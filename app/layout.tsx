@@ -33,12 +33,14 @@ export default function RootLayout({
       <body>
         <div className="bg-gray-300 shadow-sm mt-4 px-8 rounded-2xl mx-5">
           <nav className="max-w-5xl mx-auto flex justify-between items-center py-4 shadow-mid">
-            <Image
-              src="/social-services.png"
-              alt="the logo"
-              width={40}
-              height={40}
-            ></Image>
+            <Link href={"/"}>
+              <Image
+                src="/social-services.png"
+                alt="the logo"
+                width={40}
+                height={40}
+              ></Image>
+            </Link>
             <div className="flex gap-10">
               <Link
                 href={"/"}
@@ -53,7 +55,7 @@ export default function RootLayout({
                 <strong>Symptoms</strong>
               </Link>
               <Link
-                href={"/wards"}
+                href={"/Wards"}
                 className="px-4 py-2 hover:bg-blue-50 hover:text-blue-600 rounded-xl transition-all duration-200"
               >
                 <strong>Wards</strong>
@@ -68,7 +70,7 @@ export default function RootLayout({
             <div></div>
           </nav>
         </div>
-        <div className="flex-1 w-full pt-12">{children}</div>``
+        {children}
       </body>
     </html>
   );
