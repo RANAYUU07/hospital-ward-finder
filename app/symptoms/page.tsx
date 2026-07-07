@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import axios from "axios";
 
 export default function PatientSymptoms() {
   const symptoms = [
@@ -49,13 +50,9 @@ export default function PatientSymptoms() {
   }
 
   async function handleSubmit() {
-    const response = await fetch("/api/diagonsis", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ symptoms: selected, description }),
-    });
-
-    const result = await response.json();
+    const{data : result} = await axios.post("/api/diagonsis", {
+      symptoms: selected, description
+    })
     localStorage.setItem("Ward Result", JSON.stringify(result));
     router.push("/result");
   }
